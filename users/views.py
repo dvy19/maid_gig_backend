@@ -1,3 +1,5 @@
+import traceback
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -45,23 +47,25 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]  # no auth needed to register
 
     def post(self, request):
-        serializer = RegisterSerializer(data=request.data)
+        try:
+            serializer = RegisterSerializer(data=request.data)
 
-        if serializer.is_valid():
-            user   = serializer.save()
-            tokens = get_tokens_for_user(user)
+            if serializer.is_valid():
+                user = serializer.save()
+                tokens = get_tokens_for_user(user)
 
-            return Response(
-                {
-                    "message": "Registration successful",
-                    "role":    user.role,
-                    "tokens":  tokens,
-                },
-                status=status.HTTP_201_CREATED,
-            )
+                return Response(
+                    {
+                        "message": "Registration successful",
+                        "role": user.role,
+                        "tokens": tokens,
+                    }
+                )
 
-        else:
-            # This will show you exactly what failed
-            print(serializer.errors)  # Check your terminal/console
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer.errors, status=400)
+
+        except Exception as e:
+            print("ERROR:", str(e))
+            traceback.print_exc()
+            raise       
         
