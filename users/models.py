@@ -34,7 +34,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     USER = "user"
 
     ROLE_CHOICES = [
-        (   MAID, "Maid"),
+        (MAID, "Maid"),
         (USER, "User"),
     ]
 
