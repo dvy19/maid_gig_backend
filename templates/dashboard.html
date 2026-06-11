@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<h3>
+Welcome {{ request.user.username }}
+</h3>
+
+{% if request.user.role == 'MAID' %}
+
+    <h3>Maid Panel</h3>
+
+    <a href="#">
+        View Requests
+    </a>
+
+{% else %}
+
+    <h3>User Panel</h3>
+
+    <a href="#">
+        Browse Maids
+    </a>
+
+{% endif %}
+
+{% endblock %}

@@ -6,10 +6,22 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny
 from .serializers import RegisterSerializer, LoginSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
+from django.shortcuts import render
 
 
 
 
+def home(request):
+    return render(
+        request,
+        "home.html"
+    )
+
+def dashboard(request):
+    return render(
+        request,
+        "dashboard.html"
+    )
 
 
 def get_tokens_for_user(user):
@@ -23,6 +35,12 @@ def get_tokens_for_user(user):
 class LoginView(APIView):
     permission_classes = [AllowAny]  # no auth needed to login
 
+    def get(self, request):
+        return render(
+            request,
+            "login.html"
+        )
+    
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
 
@@ -45,6 +63,13 @@ class LoginView(APIView):
 
 class RegisterView(APIView):
     permission_classes = [AllowAny]  # no auth needed to register
+
+
+    def get(self, request):
+        return render(
+            request,
+            "register.html"
+        )
 
     def post(self, request):
         try:
